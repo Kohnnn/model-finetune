@@ -31,6 +31,12 @@ Use the stage-specific dependency environment. Do not treat training, model down
 
 The base above is an inspection snapshot, not a permanent working branch. Refresh the actual target branch, current issues, incumbent worker and applicable nested instructions before editing. Preserve unrelated changes and upstream/fork boundaries.
 
+### Upstream-first engineering
+
+- Before a material OCR, retrieval, or training change, trace the existing stage and inspect the pinned upstream source, tests, and known failures. Prefer an existing integration or supported fix over custom code; record the upstream revision and why it fits.
+- Before adopting third-party code, check license compatibility and security, retain required notices, and record the source revision and local changes.
+- Reproduce nontrivial defects, identify the cause, and add a focused regression. In retrieval, preserve the insufficient-evidence path rather than returning an ungrounded answer. Follow [CONTRIBUTING.md](CONTRIBUTING.md) for the RAG-first direction. Have a non-author verify the exact candidate with bounded synthetic inputs; keep private corpora, model artifacts, and access details out of external searches and reports.
+
 ## Execution logic
 
 1. **Recover context.** Read the current issue, work order and last evidence-backed handoff. Keep useful work and the active worker. Record source commit, unresolved criteria and the next action; avoid repeating completed investigation.
